@@ -3,7 +3,7 @@
 > LLaVA (أبريل 2023) هو أكثر المعماريات متعددة الطرق نسخة على الكوكب. واستبدل Q-Former من BLIP-2 مع MLP من 2 طبقات، واستبدل الانتباه المتقاطع المفتوح من Flamingo مع سلسلة رمزية ساذجة، وتدرب على 158k من المفاتيح البصرية التعليمية التي يولدها GPT-4 من الرسوم المقالة فقط. أي ممارس قام ببناء VLM بين عامي 2023 و 2026 قام ببناء نوع من LLaVA. LLaVA-1.5 تبادل في مُرسل MLP و 336px مُرمّع. إضافة LLaVA-NeXT AnyRes طلاء لدخول عالية الدقة. LLaVA-OneVision صورة موحدة، صور متعددة، و فيديو في وصفة واحدة. هذه الدروس تقرأ الوصفة وتطبيق المبرمج وتفسير لماذا "البسيط يفوز".
 
 **Type:** Build
-**Languages:** Python (stdlib, projector + instruction-template builder)
+**Languages:** Python, TypeScript (stdlib, projector + instruction-template builder)
 **Prerequisites:** Phase 12 · 02 (CLIP), Phase 11 (LLM Engineering — instruction tuning)
 **Time:** ~180 minutes
 
@@ -87,7 +87,7 @@ decode response
 - فوهناك نوع من التلفزيونات المختلفة في الورقة، التي أرسلتها LLaVA-NeXT لاحقاً باسم AnyRes.
 
 إضاف LLaVA-NeXT (يناير 2024):
-- AnyRes: تقسيم صور عالية الوصول إلى شبكة 2x2 أو 1x3 من 336x336 محصول ، بالإضافة إلى صورة صغيرة عالمية منخفضة الوصول. كل محصول يصبح 576 رمزًا ؛ إجمالي حوالي 2880 رمزًا بصريًا لكل صورة. قفزت مهام OCR والخطط.
+- AnyRes: تقسيم صور عالية القيام إلى شبكة 2x2 أو 1x3 من 336x336 المحاصيل، بالإضافة إلى صورة صغيرة عالمية منخفضة القيام. كل محصول يصبح 576 رمزا. شبكة 2x2 بالإضافة إلى الرسم الصغري يعطي حوالي 2880 رمزاً بصرياً لكل صورة. شبكة 1x3 لديها عدد أقل من المحاصيل، لذلك تكلف أقل رمزاً. قفزت مهام OCR والخطوط.
 - مزيج أفضل من بيانات التعليمات مع ShareGPT4V (مقاطع GPT-4V عالية الجودة).
 - الدرجات القانونية القوية (Mistral-7B، Yi-34B).
 
@@ -99,7 +99,7 @@ decode response
 
 | | Q-Former (BLIP-2) | MLP (LLaVA) |
 |---|---|---|
-| Visual tokens per image | 32 | 576 (base) or 2880 (AnyRes) |
+| Visual tokens per image | 32 | 576 (base) or about 2880 (AnyRes, 2x2 grid) |
 | Trainable params | 188M + LM | ~22M (7B) + LM |
 | Stage 1 loss | ITC+ITM+ITG | LM only |
 | LLM drop-in | Requires retrain | Swap with minimal retrain |
@@ -115,7 +115,7 @@ decode response
 A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the human's questions. USER: <image> Describe this image in detail. ASSISTANT: The image shows ...
 ```
 
-`<image>`هو رمز حافظ مكان. قبل التوضيح، يتم استبداله بـ 576 رمزًا بصريًا (أو 2880 مع AnyRes). يرى Tokenizer تسلسلًا أطول قليلاً مما تم تدريبه عليه، ولكن LLM يتعامل مع المدخل الجديد لأن المرحلة 1 تعلمته.
+`<image>`هو رمز حافظ مكان. قبل التوضيح، يتم استبداله بـ 576 رمزًا بصريًا (أو حوالي 2880 مع شبكة 2x2 AnyRes). يرى Tokenizer تسلسلًا أطول قليلاً مما تم تدريبه عليه ، ولكن LLM يتعامل مع المدخل الجديد لأن المرحلة 1 تعلمته.
 
 ### اقتصاد المعلمات
 
