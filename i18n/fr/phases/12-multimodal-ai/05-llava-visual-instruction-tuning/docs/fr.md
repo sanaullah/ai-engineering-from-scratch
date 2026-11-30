@@ -3,7 +3,7 @@
 > LLaVA (avril 2023) est l'architecture multimodal la plus copiée de la planète. Il a remplacé le Q-Former de BLIP-2 par un MLP à 2 couches, a remplacé l'attention croisée fermée de Flamingo par une concatenation de jetons naïve et a été formé sur 158k tours d'instruction visuelle générés par GPT-4 à partir de légendes uniquement textuelles. Tout praticien qui a construit un VLM entre 2023 et 2026 a construit une variante de LLaVA. LLaVA-1.5 a été échangé dans un projecteur MLP et un encodeur 336px. LLaVA-NeXT a ajouté une carreaux AnyRes pour les entrées à haute résolution. LLaVA-OneVision image unifiée, multi-image et vidéo dans une recette. Cette leçon lit la recette, met en œuvre le projecteur et explique pourquoi "le plus simple a gagné".
 
 **Type:** Build
-**Languages:** Python (stdlib, projector + instruction-template builder)
+**Languages:** Python, TypeScript (stdlib, projector + instruction-template builder)
 **Prerequisites:** Phase 12 · 02 (CLIP), Phase 11 (LLM Engineering — instruction tuning)
 **Time:** ~180 minutes
 
@@ -87,7 +87,7 @@ LLaVA-1.5 (octobre 2023) a ajouté:
 - Une variante HD qui divise la grille dans le journal, que LLaVA-NeXT expédia plus tard sous le nom d'AnyRes.
 
 LLaVA-NeXT (janvier 2024) a ajouté:
-- AnyRes: divisez les images haute résolution en une grille de 2x2 ou 1x3 de 336x336 cultures, plus une miniature globale de basse résolution. Chaque culture devient 576 jetons; total d'environ 2880 jetons visuels par image.
+- AnyRes: divisez les images haute résolution en une grille de 2x2 ou 1x3 de 336 cultures, plus une miniature mondiale de basse résolution. Chaque culture devient 576 jetons. Une grille de 2x2 plus la miniature donne environ 2880 jetons visuels par image. Une grille de 1x3 a moins de cultures, donc elle coûte moins de jetons. Les tâches OCR et graphiques ont augmenté.
 - Meilleur mélange de données d'instruction avec ShareGPT4V (titres GPT-4V de haute qualité).
 - Les mécanismes de droit de base plus forts (Mistral-7B, Yi-34B).
 
@@ -99,7 +99,7 @@ Leçon 12.08 couvre OneVision en profondeur. version courte: même projecteur, m
 
 | | Q-Former (BLIP-2) | MLP (LLaVA) |
 |---|---|---|
-| Visual tokens per image | 32 | 576 (base) or 2880 (AnyRes) |
+| Visual tokens per image | 32 | 576 (base) or about 2880 (AnyRes, 2x2 grid) |
 | Trainable params | 188M + LM | ~22M (7B) + LM |
 | Stage 1 loss | ITC+ITM+ITG | LM only |
 | LLM drop-in | Requires retrain | Swap with minimal retrain |
