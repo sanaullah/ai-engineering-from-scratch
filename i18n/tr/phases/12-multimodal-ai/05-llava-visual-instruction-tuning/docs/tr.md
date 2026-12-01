@@ -3,7 +3,7 @@
 > LLaVA (April 2023) gezegenin en çok kopyalanan multimodal mimarisidir. BLIP-2'nin Q-Former'ini 2 katlı MLP ile değiştirdi, Flamingo'nun kapalı çapraz dikkatini naif bir simge zinciriyle değiştirdi ve GPT-4 tarafından yalnızca metin başlıklarından üretilen 158k görsel talimat dönüşlerinde eğitildi. 2023 ile 2026 yılları arasında bir VLM inşa eden herhangi bir uygulayıcı LLaVA'nın bir çeşitini inşa etti. LLaVA-1.5 bir MLP projeksiyoncu ve 336px kodlayıcı ile değiştirildi. LLaVA-NeXT yüksek çözünürlüklü giriş için AnyRes kapak ekledi. LLaVA-OneVision tek bir tarifle birleşik görüntü, çoklu görüntü ve video. Bu ders, reçeti okuyor, projeksiyonu uyguluyor ve neden "simpler kazanmış" olduğunu açıklıyor.
 
 **Type:** Build
-**Languages:** Python (stdlib, projector + instruction-template builder)
+**Languages:** Python, TypeScript (stdlib, projector + instruction-template builder)
 **Prerequisites:** Phase 12 · 02 (CLIP), Phase 11 (LLM Engineering — instruction tuning)
 **Time:** ~180 minutes
 
@@ -87,7 +87,7 @@ LLaVA-1.5 (Oktyabr 2023) eklendi:
 - Gazetede bir şebeke bölücü HD varianti, daha sonra LLaVA-NeXT'in AnyRes olarak gönderdiği.
 
 LLaVA-NeXT (Ocak 2024) ekledi:
-- AnyRes: yüksek çözünürlüklü görüntüleri 336x336 üründen oluşan 2x2 veya 1x3 şablonuna bölünerek, bir küresel düşük çözünürlüklü küçük resim eklenir. Her ürün 576 jeton olur; toplamda her görüntü için yaklaşık 2880 görsel jeton. OCR ve grafik görevleri atladı.
+- AnyRes: yüksek çözünürlüklü görüntüleri 336x336 bitkiyi 2x2 veya 1x3 şebekesine bölünerek, bir küresel düşük çözünürlüklü küçük resimler ekleyerek. Her bir biçim 576 jeton olur. 2x2 şebekesi ekleyerek küçük resimler görüntü başına yaklaşık 2880 görsel jeton verir. 1x3 şebekesi daha az bitkiye sahip, bu nedenle daha az jeton maliyetini artırır. OCR ve grafik görevleri atladı.
 - Daha iyi talimat verileri karışımı ShareGPT4V ile (yüksek kaliteli GPT-4V başlıkları)
 - Daha güçlü temel LLM (Mistral-7B, Yi-34B).
 
@@ -99,7 +99,7 @@ LLaVA-NeXT (Ocak 2024) ekledi:
 
 | | Q-Former (BLIP-2) | MLP (LLaVA) |
 |---|---|---|
-| Visual tokens per image | 32 | 576 (base) or 2880 (AnyRes) |
+| Visual tokens per image | 32 | 576 (base) or about 2880 (AnyRes, 2x2 grid) |
 | Trainable params | 188M + LM | ~22M (7B) + LM |
 | Stage 1 loss | ITC+ITM+ITG | LM only |
 | LLM drop-in | Requires retrain | Swap with minimal retrain |
